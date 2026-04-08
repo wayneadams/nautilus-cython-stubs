@@ -1,0 +1,752 @@
+# -------------------------------------------------------------------------------------------------
+#  Auto-generated stub for nautilus_trader.trading.strategy
+#  Do not edit manually — regenerate with: python scripts/generate_stubs.py
+# -------------------------------------------------------------------------------------------------
+
+from __future__ import annotations
+
+from nautilus_trader.trading.config import ImportableStrategyConfig
+from nautilus_trader.trading.config import StrategyConfig
+
+from nautilus_trader.cache.base import CacheFacade
+from nautilus_trader.common.actor import Actor
+from nautilus_trader.common.component import Clock
+from nautilus_trader.common.component import MessageBus
+from nautilus_trader.common.component import TimeEvent
+from nautilus_trader.common.factories import OrderFactory
+from nautilus_trader.model.enums import OmsType
+from nautilus_trader.model.enums import OrderSide
+from nautilus_trader.model.enums import PositionSide
+from nautilus_trader.model.enums import TimeInForce
+from nautilus_trader.execution.manager import OrderManager
+from nautilus_trader.execution.messages import CancelOrder
+from nautilus_trader.execution.messages import ModifyOrder
+from nautilus_trader.model.events.order import OrderAccepted
+from nautilus_trader.model.events.order import OrderCanceled
+from nautilus_trader.model.events.order import OrderCancelRejected
+from nautilus_trader.model.events.order import OrderDenied
+from nautilus_trader.model.events.order import OrderEmulated
+from nautilus_trader.model.events.order import OrderEvent
+from nautilus_trader.model.events.order import OrderExpired
+from nautilus_trader.model.events.order import OrderFilled
+from nautilus_trader.model.events.order import OrderInitialized
+from nautilus_trader.model.events.order import OrderModifyRejected
+from nautilus_trader.model.events.order import OrderPendingCancel
+from nautilus_trader.model.events.order import OrderPendingUpdate
+from nautilus_trader.model.events.order import OrderRejected
+from nautilus_trader.model.events.order import OrderReleased
+from nautilus_trader.model.events.order import OrderSubmitted
+from nautilus_trader.model.events.order import OrderTriggered
+from nautilus_trader.model.events.order import OrderUpdated
+from nautilus_trader.model.events.position import PositionChanged
+from nautilus_trader.model.events.position import PositionClosed
+from nautilus_trader.model.events.position import PositionEvent
+from nautilus_trader.model.events.position import PositionOpened
+from nautilus_trader.model.identifiers import AccountId
+from nautilus_trader.model.identifiers import ClientId
+from nautilus_trader.model.identifiers import ClientOrderId
+from nautilus_trader.model.identifiers import InstrumentId
+from nautilus_trader.model.identifiers import PositionId
+from nautilus_trader.model.identifiers import StrategyId
+from nautilus_trader.model.identifiers import TraderId
+from nautilus_trader.model.objects import Price
+from nautilus_trader.model.objects import Quantity
+from nautilus_trader.model.orders.base import Order
+from nautilus_trader.model.orders.list import OrderList
+from nautilus_trader.model.position import Position
+from nautilus_trader.portfolio.base import PortfolioFacade
+
+class Strategy(Actor):
+    """
+    The base class for all trading strategies.
+
+    This class allows traders to implement their own customized trading strategies.
+    A trading strategy can configure its own order management system type, which
+    determines how positions are handled by the `ExecutionEngine`.
+
+    Strategy OMS (Order Management System) types:
+    - ``UNSPECIFIED``: No specific type has been configured, will therefore
+    default to the native OMS type for each venue.
+    - ``HEDGING``: A position ID will be assigned for each new position which
+    is opened per instrument.
+    - ``NETTING``: There will only be a single position for the strategy per
+    instrument. The position ID naming convention is `{instrument_id}-{strategy_id}`.
+
+    Parameters
+    ----------
+    config : StrategyConfig, optional
+    The trading strategy configuration.
+
+    Raises
+    ------
+    TypeError
+    If `config` is not of type `StrategyConfig`.
+
+    Warnings
+    --------
+    - This class should not be used directly, but through a concrete subclass.
+    - Do not call components such as `clock` and `logger` in the `__init__` prior to registration.
+    """
+    def __init__(self, config: StrategyConfig | None = None) -> None: ...
+    @property
+    def order_factory(self) -> OrderFactory:
+        """The order factory for the strategy."""
+    @property
+    def order_id_tag(self) -> str:
+        """The order ID tag for the strategy."""
+    @property
+    def use_uuid_client_order_ids(self) -> bool:
+        """If UUID4's should be used for client order ID values."""
+    @property
+    def use_hyphens_in_client_order_ids(self) -> bool:
+        """If hyphens should be used in generated client order ID values."""
+    @property
+    def oms_type(self) -> OmsType:
+        """The order management system for the strategy."""
+    @property
+    def external_order_claims(self) -> list:
+        """The external order claims instrument IDs for the strategy."""
+    @property
+    def manage_contingent_orders(self) -> bool:
+        """If contingent orders should be managed automatically by the strategy."""
+    @property
+    def manage_gtd_expiry(self) -> bool:
+        """If all order GTD time in force expirations should be managed automatically by the strategy."""
+    def register(self, trader_id: TraderId, portfolio: PortfolioFacade, msgbus: MessageBus, cache: CacheFacade, clock: Clock) -> None:
+        """
+        Register the strategy with a trader.
+
+        Parameters
+        ----------
+        trader_id : TraderId
+        The trader ID for the strategy.
+        portfolio : PortfolioFacade
+        The read-only portfolio for the strategy.
+        msgbus : MessageBus
+        The message bus for the strategy.
+        cache : CacheFacade
+        The read-only cache for the strategy.
+        clock : Clock
+        The clock for the strategy.
+
+        Warnings
+        --------
+        System method (not intended to be called by user code).
+        """
+    def change_id(self, strategy_id: StrategyId) -> None:
+        """
+        Change the strategies identifier to the given `strategy_id`.
+
+        Parameters
+        ----------
+        strategy_id : StrategyId
+        The new strategy ID to change to.
+        """
+    def change_order_id_tag(self, order_id_tag: str) -> None:
+        """
+        Change the order identifier tag to the given `order_id_tag`.
+
+        Parameters
+        ----------
+        order_id_tag : str
+        The new order ID tag to change to.
+        """
+    def stop(self) -> None: ...
+    def on_market_exit(self) -> None:
+        """
+        Actions to be performed when a market exit has been initiated.
+
+        Warnings
+        --------
+        Override this method in a subclass to implement custom market exit logic.
+        """
+    def post_market_exit(self) -> None:
+        """
+        Actions to be performed after a market exit has been completed.
+
+        Warnings
+        --------
+        Override this method in a subclass to implement custom logic after
+        market exit.
+        """
+    def on_order_event(self, event: OrderEvent) -> None:
+        """
+        Actions to be performed when running and receives an order event.
+
+        Parameters
+        ----------
+        event : OrderEvent
+        The event received.
+
+        Warnings
+        --------
+        System method (not intended to be called by user code).
+        """
+    def on_order_initialized(self, event: OrderInitialized) -> None:
+        """
+        Actions to be performed when running and receives an order initialized event.
+
+        Parameters
+        ----------
+        event : OrderInitialized
+        The event received.
+
+        Warnings
+        --------
+        System method (not intended to be called by user code).
+        """
+    def on_order_denied(self, event: OrderDenied) -> None:
+        """
+        Actions to be performed when running and receives an order denied event.
+
+        Parameters
+        ----------
+        event : OrderDenied
+        The event received.
+
+        Warnings
+        --------
+        System method (not intended to be called by user code).
+        """
+    def on_order_emulated(self, event: OrderEmulated) -> None:
+        """
+        Actions to be performed when running and receives an order emulated event.
+
+        Parameters
+        ----------
+        event : OrderEmulated
+        The event received.
+
+        Warnings
+        --------
+        System method (not intended to be called by user code).
+        """
+    def on_order_released(self, event: OrderReleased) -> None:
+        """
+        Actions to be performed when running and receives an order released event.
+
+        Parameters
+        ----------
+        event : OrderReleased
+        The event received.
+
+        Warnings
+        --------
+        System method (not intended to be called by user code).
+        """
+    def on_order_submitted(self, event: OrderSubmitted) -> None:
+        """
+        Actions to be performed when running and receives an order submitted event.
+
+        Parameters
+        ----------
+        event : OrderSubmitted
+        The event received.
+
+        Warnings
+        --------
+        System method (not intended to be called by user code).
+        """
+    def on_order_rejected(self, event: OrderRejected) -> None:
+        """
+        Actions to be performed when running and receives an order rejected event.
+
+        Parameters
+        ----------
+        event : OrderRejected
+        The event received.
+
+        Warnings
+        --------
+        System method (not intended to be called by user code).
+        """
+    def on_order_accepted(self, event: OrderAccepted) -> None:
+        """
+        Actions to be performed when running and receives an order accepted event.
+
+        Parameters
+        ----------
+        event : OrderAccepted
+        The event received.
+
+        Warnings
+        --------
+        System method (not intended to be called by user code).
+        """
+    def on_order_canceled(self, event: OrderCanceled) -> None:
+        """
+        Actions to be performed when running and receives an order canceled event.
+
+        Parameters
+        ----------
+        event : OrderCanceled
+        The event received.
+
+        Warnings
+        --------
+        System method (not intended to be called by user code).
+        """
+    def on_order_expired(self, event: OrderExpired) -> None:
+        """
+        Actions to be performed when running and receives an order expired event.
+
+        Parameters
+        ----------
+        event : OrderExpired
+        The event received.
+
+        Warnings
+        --------
+        System method (not intended to be called by user code).
+        """
+    def on_order_triggered(self, event: OrderTriggered) -> None:
+        """
+        Actions to be performed when running and receives an order triggered event.
+
+        Parameters
+        ----------
+        event : OrderTriggered
+        The event received.
+
+        Warnings
+        --------
+        System method (not intended to be called by user code).
+        """
+    def on_order_pending_update(self, event: OrderPendingUpdate) -> None:
+        """
+        Actions to be performed when running and receives an order pending update event.
+
+        Parameters
+        ----------
+        event : OrderPendingUpdate
+        The event received.
+
+        Warnings
+        --------
+        System method (not intended to be called by user code).
+        """
+    def on_order_pending_cancel(self, event: OrderPendingCancel) -> None:
+        """
+        Actions to be performed when running and receives an order pending cancel event.
+
+        Parameters
+        ----------
+        event : OrderPendingCancel
+        The event received.
+
+        Warnings
+        --------
+        System method (not intended to be called by user code).
+        """
+    def on_order_modify_rejected(self, event: OrderModifyRejected) -> None:
+        """
+        Actions to be performed when running and receives an order modify rejected event.
+
+        Parameters
+        ----------
+        event : OrderModifyRejected
+        The event received.
+
+        Warnings
+        --------
+        System method (not intended to be called by user code).
+        """
+    def on_order_cancel_rejected(self, event: OrderCancelRejected) -> None:
+        """
+        Actions to be performed when running and receives an order cancel rejected event.
+
+        Parameters
+        ----------
+        event : OrderCancelRejected
+        The event received.
+
+        Warnings
+        --------
+        System method (not intended to be called by user code).
+        """
+    def on_order_updated(self, event: OrderUpdated) -> None:
+        """
+        Actions to be performed when running and receives an order updated event.
+
+        Parameters
+        ----------
+        event : OrderUpdated
+        The event received.
+
+        Warnings
+        --------
+        System method (not intended to be called by user code).
+        """
+    def on_order_filled(self, event: OrderFilled) -> None:
+        """
+        Actions to be performed when running and receives an order filled event.
+
+        Parameters
+        ----------
+        event : OrderFilled
+        The event received.
+
+        Warnings
+        --------
+        System method (not intended to be called by user code).
+        """
+    def on_position_event(self, event: PositionEvent) -> None:
+        """
+        Actions to be performed when running and receives a position event.
+
+        Parameters
+        ----------
+        event : PositionEvent
+        The event received.
+
+        Warnings
+        --------
+        System method (not intended to be called by user code).
+        """
+    def on_position_opened(self, event: PositionOpened) -> None:
+        """
+        Actions to be performed when running and receives a position opened event.
+
+        Parameters
+        ----------
+        event : PositionOpened
+        The event received.
+
+        Warnings
+        --------
+        System method (not intended to be called by user code).
+        """
+    def on_position_changed(self, event: PositionChanged) -> None:
+        """
+        Actions to be performed when running and receives a position changed event.
+
+        Parameters
+        ----------
+        event : PositionChanged
+        The event received.
+
+        Warnings
+        --------
+        System method (not intended to be called by user code).
+        """
+    def on_position_closed(self, event: PositionClosed) -> None:
+        """
+        Actions to be performed when running and receives a position closed event.
+
+        Parameters
+        ----------
+        event : PositionClosed
+        The event received.
+
+        Warnings
+        --------
+        System method (not intended to be called by user code).
+        """
+    def submit_order(self, order: Order, position_id: PositionId = ..., client_id: ClientId = ..., params: dict[str, Any] = ...) -> None:
+        """
+        Submit the given order with optional position ID, execution algorithm
+        and routing instructions.
+
+        A `SubmitOrder` command will be created and sent to **either** an
+        `ExecAlgorithm`, the `OrderEmulator` or the `RiskEngine` (depending whether
+        the order is emulated and/or has an `exec_algorithm_id` specified).
+
+        If the client order ID is duplicate, then the order will be denied.
+
+        Parameters
+        ----------
+        order : Order
+        The order to submit.
+        position_id : PositionId, optional
+        The position ID to submit the order against. If a position does not
+        yet exist, then any position opened will have this identifier assigned.
+        client_id : ClientId, optional
+        The specific execution client ID for the command.
+        If ``None`` then will be inferred from the venue in the instrument ID.
+        params : dict[str, Any], optional
+        Additional parameters potentially used by a specific client.
+
+        Raises
+        ------
+        ValueError
+        If `order.status` is not ``INITIALIZED``.
+
+        Warning
+        -------
+        If a `position_id` is passed and a position does not yet exist, then any
+        position opened by the order will have this position ID assigned. This may
+        not be what you intended.
+        """
+    def submit_order_list(self, order_list: OrderList, position_id: PositionId = ..., client_id: ClientId = ..., params: dict[str, Any] = ...) -> None:
+        """
+        Submit the given order list with optional position ID, execution algorithm
+        and routing instructions.
+
+        A `SubmitOrderList` command will be created and sent to **either** the
+        `OrderEmulator`, or the `RiskEngine` (depending whether an order is emulated).
+
+        If the order list ID is duplicate, or any client order ID is duplicate,
+        then all orders will be denied.
+
+        Parameters
+        ----------
+        order_list : OrderList
+        The order list to submit.
+        position_id : PositionId, optional
+        The position ID to submit the order against. If a position does not
+        yet exist, then any position opened will have this identifier assigned.
+        client_id : ClientId, optional
+        The specific execution client ID for the command.
+        If ``None`` then will be inferred from the venue in the instrument ID.
+        params : dict[str, Any], optional
+        Additional parameters potentially used by a specific client.
+
+        Raises
+        ------
+        ValueError
+        If any `order.status` is not ``INITIALIZED``.
+
+        Warning
+        -------
+        If a `position_id` is passed and a position does not yet exist, then any
+        position opened by an order will have this position ID assigned. This may
+        not be what you intended.
+        """
+    def modify_order(self, order: Order, quantity: Quantity = ..., price: Price = ..., trigger_price: Price = ..., client_id: ClientId = ..., params: dict[str, Any] = ...) -> None:
+        """
+        Modify the given order with optional parameters and routing instructions.
+
+        An `ModifyOrder` command will be created and then sent to **either** the
+        `OrderEmulator` or the `RiskEngine` (depending on whether the order is emulated).
+
+        At least one value must differ from the original order for the command to be valid.
+
+        Will use an Order Cancel/Replace Request (a.k.a Order Modification)
+        for FIX protocols, otherwise if order update is not available for
+        the API, then will cancel and replace with a new order using the
+        original `ClientOrderId`.
+
+        Parameters
+        ----------
+        order : Order
+        The order to update.
+        quantity : Quantity, optional
+        The updated quantity for the given order.
+        price : Price, optional
+        The updated price for the given order (if applicable).
+        trigger_price : Price, optional
+        The updated trigger price for the given order (if applicable).
+        client_id : ClientId, optional
+        The specific client ID for the command.
+        If ``None`` then will be inferred from the venue in the instrument ID.
+        params : dict[str, Any], optional
+        Additional parameters potentially used by a specific client.
+
+        Raises
+        ------
+        ValueError
+        If `price` is not ``None`` and order does not have a `price`.
+        ValueError
+        If `trigger` is not ``None`` and order does not have a `trigger_price`.
+
+        Warnings
+        --------
+        If the order is already closed or at `PENDING_CANCEL` status
+        then the command will not be generated, and a warning will be logged.
+
+        References
+        ----------
+        https://www.onixs.biz/fix-dictionary/5.0.SP2/msgType_G_71.html
+        """
+    def cancel_order(self, order: Order, client_id: ClientId = ..., params: dict[str, Any] = ...) -> None:
+        """
+        Cancel the given order with optional routing instructions.
+
+        A `CancelOrder` command will be created and then sent to **either** the
+        `OrderEmulator` or the `ExecutionEngine` (depending on whether the order is emulated).
+
+        Parameters
+        ----------
+        order : Order
+        The order to cancel.
+        client_id : ClientId, optional
+        The specific client ID for the command.
+        If ``None`` then will be inferred from the venue in the instrument ID.
+        params : dict[str, Any], optional
+        Additional parameters potentially used by a specific client.
+        """
+    def cancel_orders(self, orders: list, client_id: ClientId = ..., params: dict[str, Any] = ...) -> None:
+        """
+        Batch cancel the given list of orders with optional routing instructions.
+
+        For each order in the list, a `CancelOrder` command will be created and added to a
+        `BatchCancelOrders` command. This command is then sent to the `ExecutionEngine`.
+
+        Logs an error if the `orders` list contains local/emulated orders.
+
+        Parameters
+        ----------
+        orders : list[Order]
+        The orders to cancel.
+        client_id : ClientId, optional
+        The specific client ID for the command.
+        If ``None`` then will be inferred from the venue in the instrument ID.
+        params : dict[str, Any], optional
+        Additional parameters potentially used by a specific client.
+
+        Raises
+        ------
+        ValueError
+        If `orders` is empty.
+        TypeError
+        If `orders` contains a type other than `Order`.
+        """
+    def cancel_all_orders(self, instrument_id: InstrumentId, order_side: OrderSide = ..., client_id: ClientId = ..., params: dict[str, Any] = ...) -> None:
+        """
+        Cancel all orders for this strategy for the given instrument ID.
+
+        A `CancelAllOrders` command will be created and then sent to **both** the
+        `OrderEmulator` and the `ExecutionEngine`.
+
+        Parameters
+        ----------
+        instrument_id : InstrumentId
+        The instrument for the orders to cancel.
+        order_side : OrderSide, default ``NO_ORDER_SIDE`` (both sides)
+        The side of the orders to cancel.
+        client_id : ClientId, optional
+        The specific client ID for the command.
+        If ``None`` then will be inferred from the venue in the instrument ID.
+        params : dict[str, Any], optional
+        Additional parameters potentially used by a specific client.
+        """
+    def close_position(self, position: Position, client_id: ClientId = ..., tags: list[str] = ..., time_in_force: TimeInForce = ..., reduce_only: bool = ..., quote_quantity: bool = ..., params: dict[str, Any] = ...) -> None:
+        """
+        Close the given position.
+
+        A closing `MarketOrder` for the position will be created, and then sent
+        to the `ExecutionEngine` via a `SubmitOrder` command.
+
+        Parameters
+        ----------
+        position : Position
+        The position to close.
+        client_id : ClientId, optional
+        The specific client ID for the command.
+        If ``None`` then will be inferred from the venue in the instrument ID.
+        tags : list[str], optional
+        The tags for the market order closing the position.
+        time_in_force : TimeInForce, default ``GTC``
+        The time in force for the market order closing the position.
+        reduce_only : bool, default True
+        If the market order to close the position should carry the 'reduce-only' execution instruction.
+        Optional, as not all venues support this feature.
+        quote_quantity : bool, default False
+        If the order quantity should be interpreted as quoted (e.g. in USDT for ETH-USDT).
+        params : dict[str, Any], optional
+        Additional parameters potentially used by a specific client.
+        """
+    def close_all_positions(self, instrument_id: InstrumentId, position_side: PositionSide = ..., client_id: ClientId = ..., tags: list[str] = ..., time_in_force: TimeInForce = ..., reduce_only: bool = ..., quote_quantity: bool = ..., params: dict[str, Any] = ...) -> None:
+        """
+        Close all positions for the given instrument ID for this strategy.
+
+        Parameters
+        ----------
+        instrument_id : InstrumentId
+        The instrument for the positions to close.
+        position_side : PositionSide, default ``NO_POSITION_SIDE`` (both sides)
+        The side of the positions to close.
+        client_id : ClientId, optional
+        The specific client ID for the command.
+        If ``None`` then will be inferred from the venue in the instrument ID.
+        tags : list[str], optional
+        The tags for the market orders closing the positions.
+        time_in_force : TimeInForce, default ``GTC``
+        The time in force for the market orders closing the positions.
+        reduce_only : bool, default True
+        If the market orders to close positions should carry the 'reduce-only' execution instruction.
+        Optional, as not all venues support this feature.
+        quote_quantity : bool, default False
+        If the order quantity is denominated in the quote currency.
+        params : dict[str, Any], optional
+        Additional parameters potentially used by a specific client.
+        """
+    def query_account(self, account_id: AccountId, client_id: ClientId = ..., params: dict[str, Any] = ...) -> None:
+        """
+        Query the account with optional routing instructions.
+
+        A `QueryAccount` command will be created and then sent to the
+        `ExecutionEngine`.
+
+        Parameters
+        ----------
+        account_id : AccountId
+        The account to query.
+        client_id : ClientId, optional
+        The specific client ID for the command.
+        If ``None`` then will be inferred from the venue in the instrument ID.
+        params : dict[str, Any], optional
+        Additional parameters potentially used by a specific client.
+        """
+    def query_order(self, order: Order, client_id: ClientId = ..., params: dict[str, Any] = ...) -> None:
+        """
+        Query the given order with optional routing instructions.
+
+        A `QueryOrder` command will be created and then sent to the
+        `ExecutionEngine`.
+
+        Logs an error if no `VenueOrderId` has been assigned to the order.
+
+        Parameters
+        ----------
+        order : Order
+        The order to query.
+        client_id : ClientId, optional
+        The specific client ID for the command.
+        If ``None`` then will be inferred from the venue in the instrument ID.
+        params : dict[str, Any], optional
+        Additional parameters potentially used by a specific client.
+        """
+    def market_exit(self) -> None:
+        """
+        Initiate an iterative market exit for the strategy.
+
+        Will cancel all open orders and close all open positions, and wait for
+        all in-flight orders to resolve and positions to close. The strategy
+        remains running after the exit completes.
+
+        Uses `market_exit_time_in_force` and `market_exit_reduce_only` from
+        the strategy config for closing market orders.
+
+        The `on_market_exit` hook is called when the exit process begins.
+        The `post_market_exit` hook is called when the exit process completes.
+        """
+    def is_exiting(self) -> bool:
+        """
+        Return whether the strategy is currently executing a market exit.
+
+        Strategies can check this to avoid submitting new orders during exit.
+
+        Returns
+        -------
+        bool
+        """
+    def cancel_gtd_expiry(self, order: Order) -> None:
+        """
+        Cancel the managed GTD expiry for the given order.
+
+        If there is no current GTD expiry timer, then an error will be logged.
+
+        Parameters
+        ----------
+        order : Order
+        The order to cancel the GTD expiry for.
+        """
+    def to_importable_config(self) -> ImportableStrategyConfig:
+        """
+        Returns an importable configuration for this strategy.
+
+        Returns
+        -------
+        ImportableStrategyConfig
+        """

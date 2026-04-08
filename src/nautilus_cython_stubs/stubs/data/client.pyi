@@ -1,0 +1,570 @@
+# -------------------------------------------------------------------------------------------------
+#  Auto-generated stub for nautilus_trader.data.client
+#  Do not edit manually — regenerate with: python scripts/generate_stubs.py
+# -------------------------------------------------------------------------------------------------
+
+from __future__ import annotations
+
+from nautilus_trader.common.config import NautilusConfig
+from typing import Any
+from datetime import datetime
+
+from nautilus_trader.cache.cache import Cache
+from nautilus_trader.common.component import Component
+from nautilus_trader.core.data import Data
+from nautilus_trader.core.uuid import UUID4
+from nautilus_trader.data.messages import RequestBars
+from nautilus_trader.data.messages import RequestData
+from nautilus_trader.data.messages import RequestFundingRates
+from nautilus_trader.data.messages import RequestInstrument
+from nautilus_trader.data.messages import RequestInstruments
+from nautilus_trader.data.messages import RequestOrderBookDeltas
+from nautilus_trader.data.messages import RequestOrderBookSnapshot
+from nautilus_trader.data.messages import RequestQuoteTicks
+from nautilus_trader.data.messages import RequestTradeTicks
+from nautilus_trader.data.messages import SubscribeBars
+from nautilus_trader.data.messages import SubscribeData
+from nautilus_trader.data.messages import SubscribeFundingRates
+from nautilus_trader.data.messages import SubscribeIndexPrices
+from nautilus_trader.data.messages import SubscribeInstrument
+from nautilus_trader.data.messages import SubscribeInstrumentClose
+from nautilus_trader.data.messages import SubscribeInstruments
+from nautilus_trader.data.messages import SubscribeInstrumentStatus
+from nautilus_trader.data.messages import SubscribeMarkPrices
+from nautilus_trader.data.messages import SubscribeOrderBook
+from nautilus_trader.data.messages import SubscribeQuoteTicks
+from nautilus_trader.data.messages import SubscribeTradeTicks
+from nautilus_trader.data.messages import UnsubscribeBars
+from nautilus_trader.data.messages import UnsubscribeData
+from nautilus_trader.data.messages import UnsubscribeFundingRates
+from nautilus_trader.data.messages import UnsubscribeIndexPrices
+from nautilus_trader.data.messages import UnsubscribeInstrument
+from nautilus_trader.data.messages import UnsubscribeInstrumentClose
+from nautilus_trader.data.messages import UnsubscribeInstruments
+from nautilus_trader.data.messages import UnsubscribeInstrumentStatus
+from nautilus_trader.data.messages import UnsubscribeMarkPrices
+from nautilus_trader.data.messages import UnsubscribeOrderBook
+from nautilus_trader.data.messages import UnsubscribeQuoteTicks
+from nautilus_trader.data.messages import UnsubscribeTradeTicks
+from nautilus_trader.model.data import BarType
+from nautilus_trader.model.data import DataType
+from nautilus_trader.model.identifiers import InstrumentId
+from nautilus_trader.model.identifiers import Venue
+from nautilus_trader.model.instruments.base import Instrument
+from nautilus_trader.common.component import Clock
+from nautilus_trader.common.component import MessageBus
+from nautilus_trader.model.identifiers import ClientId
+
+class DataClient(Component):
+    """
+    The base class for all data clients.
+
+    Parameters
+    ----------
+    client_id : ClientId
+    The data client ID.
+    msgbus : MessageBus
+    The message bus for the client.
+    clock : Clock
+    The clock for the client.
+    venue : Venue, optional
+    The client venue. If multi-venue then can be ``None``.
+    config : NautilusConfig, optional
+    The configuration for the instance.
+
+    Warnings
+    --------
+    This class should not be used directly, but through a concrete subclass.
+    """
+    def __init__(self, client_id: ClientId, msgbus: MessageBus, cache: Cache, clock: Clock, Venue venue: Venue | None = None, config: NautilusConfig | None = None) -> None: ...
+    def __repr__(self) -> str: ...
+    @property
+    def venue(self) -> Venue | None:
+        """The clients venue ID (if applicable)."""
+    @property
+    def is_connected(self) -> bool:
+        """If the client is connected."""
+    def subscribed_custom_data(self) -> list:
+        """
+        Return the custom data types subscribed to.
+
+        Returns
+        -------
+        list[DataType]
+        """
+    def subscribe(self, command: SubscribeData) -> None:
+        """
+        Subscribe to data for the given data type.
+
+        Parameters
+        ----------
+        data_type : DataType
+        The data type for the subscription.
+        """
+    def unsubscribe(self, command: UnsubscribeData) -> None:
+        """
+        Unsubscribe from data for the given data type.
+
+        Parameters
+        ----------
+        data_type : DataType
+        The data type for the subscription.
+        """
+    def request(self, request: RequestData) -> None:
+        """
+        Request data for the given data type.
+
+        Parameters
+        ----------
+        request : RequestData
+        The message for the data request.
+        """
+
+class MarketDataClient(DataClient):
+    """
+    The base class for all market data clients.
+
+    Parameters
+    ----------
+    client_id : ClientId
+    The data client ID.
+    msgbus : MessageBus
+    The message bus for the client.
+    cache : Cache
+    The cache for the client.
+    clock : Clock
+    The clock for the client.
+    venue : Venue, optional
+    The client venue. If multi-venue then can be ``None``.
+    config : NautilusConfig, optional
+    The configuration for the instance.
+
+    Warnings
+    --------
+    This class should not be used directly, but through a concrete subclass.
+    """
+    def __init__(self, client_id: ClientId, msgbus: MessageBus, cache: Cache, clock: Clock, Venue venue: Venue | None = None, config: NautilusConfig | None = None) -> None: ...
+    def subscribed_instruments(self) -> list:
+        """
+        Return the instruments subscribed to.
+
+        Returns
+        -------
+        list[InstrumentId]
+        """
+    def subscribed_order_book_deltas(self) -> list:
+        """
+        Return the order book delta instruments subscribed to.
+
+        Returns
+        -------
+        list[InstrumentId]
+        """
+    def subscribed_order_book_depth(self) -> list:
+        """
+        Return the order book depth instruments subscribed to.
+
+        Returns
+        -------
+        list[InstrumentId]
+        """
+    def subscribed_quote_ticks(self) -> list:
+        """
+        Return the quote tick instruments subscribed to.
+
+        Returns
+        -------
+        list[InstrumentId]
+        """
+    def subscribed_trade_ticks(self) -> list:
+        """
+        Return the trade tick instruments subscribed to.
+
+        Returns
+        -------
+        list[InstrumentId]
+        """
+    def subscribed_mark_prices(self) -> list:
+        """
+        Return the mark price update instruments subscribed to.
+
+        Returns
+        -------
+        list[InstrumentId]
+        """
+    def subscribed_index_prices(self) -> list:
+        """
+        Return the index price update instruments subscribed to.
+
+        Returns
+        -------
+        list[InstrumentId]
+        """
+    def subscribed_funding_rates(self) -> list:
+        """
+        Return the funding rate update instruments subscribed to.
+
+        Returns
+        -------
+        list[InstrumentId]
+        """
+    def subscribed_bars(self) -> list:
+        """
+        Return the bar types subscribed to.
+
+        Returns
+        -------
+        list[BarType]
+        """
+    def subscribed_instrument_status(self) -> list:
+        """
+        Return the status update instruments subscribed to.
+
+        Returns
+        -------
+        list[InstrumentId]
+        """
+    def subscribed_instrument_close(self) -> list:
+        """
+        Return the instrument closes subscribed to.
+
+        Returns
+        -------
+        list[InstrumentId]
+        """
+    def subscribe_instruments(self, command: SubscribeInstruments) -> None:
+        """
+        Subscribe to all `Instrument` data.
+
+        Parameters
+        ----------
+        params : dict[str, Any], optional
+        Additional params for the subscription.
+        """
+    def subscribe_instrument(self, command: SubscribeInstrument) -> None:
+        """
+        Subscribe to the `Instrument` with the given instrument ID.
+
+        Parameters
+        ----------
+        params : dict[str, Any], optional
+        Additional params for the subscription.
+        """
+    def subscribe_order_book_deltas(self, command: SubscribeOrderBook) -> None:
+        """
+        Subscribe to `OrderBookDeltas` data for the given instrument ID.
+
+        Parameters
+        ----------
+        instrument_id : InstrumentId
+        The order book instrument to subscribe to.
+        book_type : BookType {``L1_MBP``, ``L2_MBP``, ``L3_MBO``}
+        The order book type.
+        depth : int, optional, default None
+        The maximum depth for the subscription.
+        params : dict[str, Any], optional
+        Additional params for the subscription.
+        """
+    def subscribe_order_book_depth(self, command: SubscribeOrderBook) -> None:
+        """
+        Subscribe to `OrderBookDepth10` data for the given instrument ID.
+
+        Parameters
+        ----------
+        instrument_id : InstrumentId
+        The order book instrument to subscribe to.
+        depth : int, optional
+        The maximum depth for the order book (defaults to 10).
+        params : dict[str, Any], optional
+        Additional params for the subscription.
+        """
+    def subscribe_quote_ticks(self, command: SubscribeQuoteTicks) -> None:
+        """
+        Subscribe to `QuoteTick` data for the given instrument ID.
+
+        Parameters
+        ----------
+        instrument_id : InstrumentId
+        The tick instrument to subscribe to.
+        params : dict[str, Any], optional
+        Additional params for the subscription.
+        """
+    def subscribe_trade_ticks(self, command: SubscribeTradeTicks) -> None:
+        """
+        Subscribe to `TradeTick` data for the given instrument ID.
+
+        Parameters
+        ----------
+        instrument_id : InstrumentId
+        The tick instrument to subscribe to.
+        params : dict[str, Any], optional
+        Additional params for the subscription.
+        """
+    def subscribe_mark_prices(self, command: SubscribeMarkPrices) -> None:
+        """
+        Subscribe to `MarkPriceUpdate` data for the given instrument ID.
+
+        Parameters
+        ----------
+        instrument_id : InstrumentId
+        The instrument to subscribe to.
+        params : dict[str, Any], optional
+        Additional params for the subscription.
+        """
+    def subscribe_index_prices(self, command: SubscribeIndexPrices) -> None:
+        """
+        Subscribe to `IndexPriceUpdate` data for the given instrument ID.
+
+        Parameters
+        ----------
+        instrument_id : InstrumentId
+        The instrument to subscribe to.
+        params : dict[str, Any], optional
+        Additional params for the subscription.
+        """
+    def subscribe_funding_rates(self, command: SubscribeFundingRates) -> None:
+        """
+        Subscribe to `FundingRateUpdate` data for the given instrument ID.
+
+        Parameters
+        ----------
+        instrument_id : InstrumentId
+        The instrument to subscribe to.
+        params : dict[str, Any], optional
+        Additional params for the subscription.
+        """
+    def subscribe_bars(self, command: SubscribeBars) -> None:
+        """
+        Subscribe to `Bar` data for the given bar type.
+
+        Parameters
+        ----------
+        bar_type : BarType
+        The bar type to subscribe to.
+        params : dict[str, Any], optional
+        Additional params for the subscription.
+        """
+    def subscribe_instrument_status(self, command: SubscribeInstrumentStatus) -> None:
+        """
+        Subscribe to `InstrumentStatus` data for the given instrument ID.
+
+        Parameters
+        ----------
+        instrument_id : InstrumentId
+        The tick instrument to subscribe to.
+        params : dict[str, Any], optional
+        Additional params for the subscription.
+        """
+    def subscribe_instrument_close(self, command: SubscribeInstrumentClose) -> None:
+        """
+        Subscribe to `InstrumentClose` updates for the given instrument ID.
+
+        Parameters
+        ----------
+        instrument_id : InstrumentId
+        The tick instrument to subscribe to.
+        params : dict[str, Any], optional
+        Additional params for the subscription.
+        """
+    def unsubscribe_instruments(self, command: UnsubscribeInstruments) -> None:
+        """
+        Unsubscribe from all `Instrument` data.
+
+        Parameters
+        ----------
+        params : dict[str, Any], optional
+        Additional params for the subscription.
+        """
+    def unsubscribe_instrument(self, command: UnsubscribeInstrument) -> None:
+        """
+        Unsubscribe from `Instrument` data for the given instrument ID.
+
+        Parameters
+        ----------
+        instrument_id : InstrumentId
+        The instrument to unsubscribe from.
+        params : dict[str, Any], optional
+        Additional params for the subscription.
+        """
+    def unsubscribe_order_book_deltas(self, command: UnsubscribeOrderBook) -> None:
+        """
+        Unsubscribe from `OrderBookDeltas` data for the given instrument ID.
+
+        Parameters
+        ----------
+        instrument_id : InstrumentId
+        The order book instrument to unsubscribe from.
+        params : dict[str, Any], optional
+        Additional params for the subscription.
+        """
+    def unsubscribe_order_book_depth(self, command: UnsubscribeOrderBook) -> None:
+        """
+        Unsubscribe from `OrderBookDepth10` data for the given instrument ID.
+
+        Parameters
+        ----------
+        instrument_id : InstrumentId
+        The order book instrument to unsubscribe from.
+        params : dict[str, Any], optional
+        Additional params for the subscription.
+        """
+    def unsubscribe_quote_ticks(self, command: UnsubscribeQuoteTicks) -> None:
+        """
+        Unsubscribe from `QuoteTick` data for the given instrument ID.
+
+        Parameters
+        ----------
+        instrument_id : InstrumentId
+        The tick instrument to unsubscribe from.
+        params : dict[str, Any], optional
+        Additional params for the subscription.
+        """
+    def unsubscribe_trade_ticks(self, command: UnsubscribeTradeTicks) -> None:
+        """
+        Unsubscribe from `TradeTick` data for the given instrument ID.
+
+        Parameters
+        ----------
+        instrument_id : InstrumentId
+        The tick instrument to unsubscribe from.
+        params : dict[str, Any], optional
+        Additional params for the subscription.
+        """
+    def unsubscribe_mark_prices(self, command: UnsubscribeMarkPrices) -> None:
+        """
+        Unsubscribe from `MarkPriceUpdate` data for the given instrument ID.
+
+        Parameters
+        ----------
+        instrument_id : InstrumentId
+        The instrument to subscribe to.
+        params : dict[str, Any], optional
+        Additional params for the subscription.
+        """
+    def unsubscribe_index_prices(self, command: UnsubscribeIndexPrices) -> None:
+        """
+        Unsubscribe from `IndexPriceUpdate` data for the given instrument ID.
+
+        Parameters
+        ----------
+        instrument_id : InstrumentId
+        The instrument to subscribe to.
+        params : dict[str, Any], optional
+        Additional params for the subscription.
+        """
+    def unsubscribe_funding_rates(self, command: UnsubscribeFundingRates) -> None:
+        """
+        Unsubscribe from `FundingRateUpdate` data for the given instrument ID.
+
+        Parameters
+        ----------
+        instrument_id : InstrumentId
+        The instrument to subscribe to.
+        params : dict[str, Any], optional
+        Additional params for the subscription.
+        """
+    def unsubscribe_bars(self, command: UnsubscribeBars) -> None:
+        """
+        Unsubscribe from `Bar` data for the given bar type.
+
+        Parameters
+        ----------
+        bar_type : BarType
+        The bar type to unsubscribe from.
+        params : dict[str, Any], optional
+        Additional params for the subscription.
+        """
+    def unsubscribe_instrument_status(self, command: UnsubscribeInstrumentStatus) -> None:
+        """
+        Unsubscribe from `InstrumentStatus` data for the given instrument ID.
+
+        Parameters
+        ----------
+        instrument_id : InstrumentId
+        The instrument status updates to unsubscribe from.
+        params : dict[str, Any], optional
+        Additional params for the subscription.
+        """
+    def unsubscribe_instrument_close(self, command: UnsubscribeInstrumentClose) -> None:
+        """
+        Unsubscribe from `InstrumentClose` data for the given instrument ID.
+
+        Parameters
+        ----------
+        instrument_id : InstrumentId
+        The tick instrument to unsubscribe from.
+        params : dict[str, Any], optional
+        Additional params for the subscription.
+        """
+    def request_instrument(self, request: RequestInstrument) -> None:
+        """
+        Request `Instrument` data for the given instrument ID.
+
+        Parameters
+        ----------
+        request : RequestInstrument
+        The message for the data request.
+        """
+    def request_instruments(self, request: RequestInstruments) -> None:
+        """
+        Request all `Instrument` data for the given venue.
+
+        Parameters
+        ----------
+        request : RequestInstruments
+        The message for the data request.
+        """
+    def request_order_book_deltas(self, request: RequestOrderBookDeltas) -> None:
+        """
+        Request historical `OrderBookDeltas` data.
+
+        Parameters
+        ----------
+        request : RequestOrderBookDeltas
+        The message for the data request.
+        """
+    def request_order_book_snapshot(self, request: RequestOrderBookSnapshot) -> None:
+        """
+        Request order book snapshot data.
+
+        Parameters
+        ----------
+        request : RequestOrderBookSnapshot
+        The message for the data request.
+        """
+    def request_quote_ticks(self, request: RequestQuoteTicks) -> None:
+        """
+        Request historical `QuoteTick` data.
+
+        Parameters
+        ----------
+        request : RequestQuoteTicks
+        The message for the data request.
+        """
+    def request_trade_ticks(self, request: RequestTradeTicks) -> None:
+        """
+        Request historical `TradeTick` data.
+
+        Parameters
+        ----------
+        request : RequestTradeTicks
+        The message for the data request.
+        """
+    def request_funding_rates(self, request: RequestFundingRates) -> None:
+        """
+        Request historical `FundingRateUpdate` data.
+
+        Parameters
+        ----------
+        request : RequestFundingRates
+        The message for the data request.
+        """
+    def request_bars(self, request: RequestBars) -> None:
+        """
+        Request historical `Bar` data. To load historical data from a catalog, you can pass a list[DataCatalogConfig] to the TradingNodeConfig or the BacktestEngineConfig.
+
+        Parameters
+        ----------
+        request : RequestBars
+        The message for the data request.
+        """

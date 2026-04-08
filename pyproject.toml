@@ -1,0 +1,40 @@
+[build-system]
+requires = ["setuptools>=64", "wheel"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "nautilus-cython-stubs"
+version = "1.224.0"
+description = "Auto-generated type stubs for NautilusTrader's Cython modules"
+readme = "README.md"
+requires-python = ">=3.10"
+license = { text = "LGPL-3.0-or-later" }
+authors = [
+    { name = "Wayne Adams" },
+]
+keywords = ["nautilus_trader", "type-stubs", "cython", "pyi", "type-hints"]
+classifiers = [
+    "Development Status :: 4 - Beta",
+    "Intended Audience :: Developers",
+    "License :: OSI Approved :: GNU Lesser General Public License v3 or later (LGPLv3+)",
+    "Programming Language :: Python :: 3",
+    "Programming Language :: Python :: 3.10",
+    "Programming Language :: Python :: 3.11",
+    "Programming Language :: Python :: 3.12",
+    "Programming Language :: Python :: 3.13",
+    "Topic :: Software Development",
+    "Typing :: Stubs Only",
+]
+
+[project.scripts]
+nautilus-cython-stubs = "nautilus_cython_stubs.__main__:main"
+
+[project.urls]
+Homepage = "https://github.com/wayneadams/nautilus-cython-stubs"
+Issues = "https://github.com/wayneadams/nautilus-cython-stubs/issues"
+
+[tool.setuptools.packages.find]
+where = ["src"]
+
+[tool.setuptools.package-data]
+nautilus_cython_stubs = ["stubs/**/*.pyi", "stubs/**/py.typed"]
