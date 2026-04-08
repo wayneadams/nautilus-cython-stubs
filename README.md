@@ -8,7 +8,7 @@ These stubs are deterministically generated from the upstream `.pxd` and `.pyx` 
 
 NautilusTrader's Cython modules ship as compiled `.pyd`/`.so` files with no `.pyi` stubs. Without stubs, IDEs cannot offer autocompletion or import resolution for any class or function defined in Cython, which is most of the trading API. This project closes that gap.
 
-This is **not** an official package. See upstream issues [#1405](https://github.com/nautechsystems/nautilus_trader/issues/1405), [#2767](https://github.com/nautechsystems/nautilus_trader/issues/2767), and [PR #2819](https://github.com/nautechsystems/nautilus_trader/pull/2819) for the history.
+This is **not** an official package. See upstream issues [#1405](https://github.com/nautechsystems/nautilus_trader/issues/1405), [#2767](https://github.com/nautechsystems/nautilus_trader/issues/2767), [PR #2819](https://github.com/nautechsystems/nautilus_trader/pull/2819), and [#3808](https://github.com/nautechsystems/nautilus_trader/issues/3808) for the history.
 
 ## Installation
 
